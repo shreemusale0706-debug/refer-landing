@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Downloading...</title>
+    <script>
+        // ==== CONFIGURATION ====
+        const apkUrl = "https://drive.google.com/file/d/1II8Yagus21ZXlxobSudUAfbhoqODGdZ6/view?usp=drive_link";
+
+        // Get referral code from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const refCode = urlParams.get("ref") || "none";
+
+        // Save to browser localStorage (can be read by WebView in APK)
+        localStorage.setItem("referral_code", refCode);
+
+        // Redirect after short delay
+        setTimeout(() => {
+            window.location.href = apkUrl;
+        }, 1500);
+    </script>
+</head>
+<body>
+<h2>Preparing your download...</h2>
+<p>Your referral code: <strong id="code"></strong></p>
+<p>Redirecting to download in 2 seconds...</p>
+
+<script>
+    document.getElementById("code").textContent = refCode;
+</script>
+</body>
+</html>
